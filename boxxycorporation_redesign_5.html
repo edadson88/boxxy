@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boxxy Corporation — AI Infrastructure Hardware Distribution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14181C;
+    --ink-soft:#1D2227;
+    --paper:#F1EDE3;
+    --paper-dim:#E4DFD1;
+    --steel:#3D5A73;
+    --steel-light:#5C7D98;
+    --rust:#C1502E;
+    --graphite:#2A2E33;
+    --muted:#8B8F94;
+    --line: rgba(241,237,227,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  a{color:inherit; text-decoration:none;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--rust);
+  }
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; font-weight:700; letter-spacing:-0.01em; color:var(--paper);}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(20,24,28,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:20px 0;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Space Grotesk'; font-weight:700; font-size:19px; letter-spacing:-0.01em; color:var(--paper);}
+  .logo-mark{
+    width:30px; height:30px; border:1.5px solid var(--paper); border-radius:3px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono'; font-size:12px; font-weight:600;
+  }
+  nav.links{display:flex; gap:36px; font-size:14px; color:var(--muted);}
+  nav.links a:hover{color:var(--paper);}
+  .cta-btn{
+    font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.06em; text-transform:uppercase;
+    border:1px solid var(--paper); padding:10px 18px; border-radius:2px;
+    transition:background .18s, color .18s;
+  }
+  .cta-btn:hover{background:var(--paper); color:var(--ink);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 80px;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:64px; align-items:start;
+  }
+  .hero h1{font-size:52px; line-height:1.05; margin:18px 0 22px; max-width:560px;}
+  .hero p.lede{font-size:17px; color:#C9C4B6; max-width:480px; margin-bottom:34px;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--rust); color:var(--paper); font-family:'IBM Plex Mono'; font-size:13px;
+    letter-spacing:0.04em; text-transform:uppercase; padding:14px 22px; border-radius:2px;
+    transition:filter .18s;
+  }
+  .btn-primary:hover{filter:brightness(1.12);}
+  .btn-secondary{
+    border:1px solid var(--steel-light); color:var(--paper); font-family:'IBM Plex Mono'; font-size:13px;
+    letter-spacing:0.04em; text-transform:uppercase; padding:14px 22px; border-radius:2px;
+  }
+  .btn-secondary:hover{border-color:var(--paper);}
+
+  /* Manifest card */
+  .manifest{
+    background:var(--paper); color:var(--graphite); border-radius:3px;
+    position:relative; box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+    transform:rotate(0.6deg);
+  }
+  .manifest-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 20px; border-bottom:1px dashed #C7C0AE;
+    font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel);
+  }
+  .manifest-body{padding:6px 20px 14px;}
+  .m-row{
+    display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:baseline;
+    padding:13px 0; border-bottom:1px solid #DED8C7; font-size:14px;
+  }
+  .m-row:last-child{border-bottom:none;}
+  .m-code{font-family:'IBM Plex Mono'; font-size:12px; color:var(--steel); white-space:nowrap;}
+  .m-name{font-weight:600;}
+  .m-note{font-family:'IBM Plex Mono'; font-size:11px; color:var(--muted); text-align:right;}
+  .stamp{
+    position:absolute; top:-14px; right:-10px;
+    width:86px; height:86px; border-radius:50%;
+    border:2.5px solid var(--rust); color:var(--rust);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-family:'IBM Plex Mono'; font-size:9.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;
+    transform:rotate(-14deg);
+    background:rgba(193,80,46,0.04);
+    line-height:1.25;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:640px; margin-bottom:52px;}
+  .section-head h2{font-size:34px; margin-top:14px;}
+  .section-head p{color:#C9C4B6; margin-top:14px; font-size:15.5px;}
+
+  /* ---------- CAPABILITIES GRID ---------- */
+  .cap-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .cap-card{background:var(--ink); padding:30px 24px; transition:background .2s;}
+  .cap-card:hover{background:var(--ink-soft);}
+  .cap-num{font-family:'IBM Plex Mono'; font-size:11px; color:var(--rust); letter-spacing:0.08em;}
+  .cap-card h3{font-size:19px; margin:14px 0 10px; color:var(--paper);}
+  .cap-card p{font-size:13.5px; color:var(--muted); line-height:1.55;}
+
+  /* ---------- STATUS LEDGER ---------- */
+  .ledger{border:1px solid var(--line); border-radius:3px; overflow:hidden;}
+  .ledger-row{
+    display:grid; grid-template-columns:1fr auto auto; gap:18px; align-items:center;
+    padding:22px 26px; border-bottom:1px solid var(--line);
+  }
+  .ledger-row:last-child{border-bottom:none;}
+  .ledger-name{font-weight:600; font-size:16px; color:var(--paper);}
+  .ledger-desc{font-size:13px; color:var(--muted); margin-top:4px;}
+  .status-tag{
+    font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
+    padding:7px 12px; border-radius:2px; white-space:nowrap;
+  }
+  .status-pending{border:1px solid #8B6F3F; color:#D8B577;}
+  .status-registered{border:1px solid var(--steel-light); color:var(--steel-light);}
+  .status-date{font-family:'IBM Plex Mono'; font-size:11px; color:var(--muted); white-space:nowrap;}
+
+  /* ---------- GOV STRIP ---------- */
+  .gov{background:var(--paper); color:var(--graphite); border-radius:3px; padding:52px 48px; display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center;}
+  .gov h2{font-size:28px; color:var(--ink);}
+  .gov p{font-size:14.5px; color:#4B4F53; margin-top:14px; max-width:440px;}
+  .gov-stats{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .gstat{border-top:2px solid var(--rust); padding-top:10px;}
+  .gstat b{font-family:'Space Grotesk'; font-size:26px; display:block;}
+  .gstat span{font-size:12px; color:var(--muted); color:#6B6F73;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line); padding:48px 0 40px;}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px; margin-bottom:36px;}
+  .foot-col h4{font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:14px;}
+  .foot-col a, .foot-col p{display:block; font-size:14px; color:#C9C4B6; margin-bottom:8px;}
+  .foot-legal{font-family:'IBM Plex Mono'; font-size:11px; color:var(--muted); border-top:1px solid var(--line); padding-top:24px;}
+
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr; padding-top:48px;}
+    .hero h1{font-size:38px;}
+    .cap-grid{grid-template-columns:1fr 1fr;}
+    .gov{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .ledger-row{grid-template-columns:1fr; row-gap:10px;}
+    .manifest{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="logo-mark">B</span> BOXXY CORPORATION</div>
+    <nav class="links">
+      <a href="#capabilities">Hardware</a>
+      <a href="#status">Partner Status</a>
+      <a href="#government">Government</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero" style="padding-bottom:40px;">
+    <div>
+      <span class="eyebrow">Manifest 001 — AI Infrastructure Hardware</span>
+      <h1>Sourcing, and reselling, the compute the AI buildout runs on.</h1>
+      <p class="lede">Boxxy Corporation supplies NVIDIA, Supermicro, Intel, and Apple hardware to commercial buyers and U.S. Federal Agencies — with the compliance groundwork already underway.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#status">View Partner Status</a>
+      </div>
+    </div>
+
+    <div class="manifest">
+      <div class="stamp">Est.<br>2025<br>MD</div>
+      <div class="manifest-head">
+        <span>Line-Item Manifest</span>
+        <span>D25895335</span>
+      </div>
+      <div class="manifest-body">
+        <div class="m-row">
+          <span class="m-code">NV-01</span>
+          <span class="m-name">NVIDIA</span>
+          <span class="m-note">GPU / DGX / HGX</span>
+        </div>
+        <div class="m-row">
+          <span class="m-code">SM-02</span>
+          <span class="m-name">Supermicro</span>
+          <span class="m-note">Rack Servers</span>
+        </div>
+        <div class="m-row">
+          <span class="m-code">IN-03</span>
+          <span class="m-name">Intel</span>
+          <span class="m-note">CPU / Edge</span>
+        </div>
+        <div class="m-row">
+          <span class="m-code">AP-04</span>
+          <span class="m-name">Apple</span>
+          <span class="m-note">Endpoint Devices</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities">
+    <div class="section-head">
+      <span class="eyebrow">What We Distribute</span>
+      <h2>Four brand lines, one supply chain.</h2>
+      <p>Boxxy Corporation operates as a value-added reseller, not a manufacturer — sourced through authorized channels and configured for the buyer's environment.</p>
+    </div>
+    <div class="cap-grid">
+      <div class="cap-card">
+        <span class="cap-num">01 / NVIDIA</span>
+        <h3>Data Center GPUs</h3>
+        <p>H-series and B-series accelerators, DGX and HGX systems, and NVLink / InfiniBand networking for AI training and inference workloads.</p>
+      </div>
+      <div class="cap-card">
+        <span class="cap-num">02 / SUPERMICRO</span>
+        <h3>GPU-Optimized Servers</h3>
+        <p>Rack-scale systems built to NVIDIA reference designs, sized for data center operators and government facilities.</p>
+      </div>
+      <div class="cap-card">
+        <span class="cap-num">03 / INTEL</span>
+        <h3>Server &amp; Edge Compute</h3>
+        <p>Xeon-class processors and embedded compute hardware for enterprise IT and edge deployment.</p>
+      </div>
+      <div class="cap-card">
+        <span class="cap-num">04 / APPLE</span>
+        <h3>Endpoint Devices</h3>
+        <p>Desktop, laptop, and workstation-class devices for end-user computing refresh programs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="section-head">
+      <span class="eyebrow">Where Things Stand</span>
+      <h2>Partner status, plainly stated.</h2>
+      <p>We'd rather show you the real state of each application than round up. This ledger updates as each one clears.</p>
+    </div>
+    <div class="ledger">
+      <div class="ledger-row">
+        <div>
+          <div class="ledger-name">NVIDIA Partner Network</div>
+          <div class="ledger-desc">Solution Provider track — application submitted, pending approval</div>
+        </div>
+        <span class="status-date">Submitted 2026</span>
+        <span class="status-tag status-pending">Application Submitted</span>
+      </div>
+      <div class="ledger-row">
+        <div>
+          <div class="ledger-name">Intel Partner Alliance</div>
+          <div class="ledger-desc">Business account registered under our corporate domain — formal enrollment next</div>
+        </div>
+        <span class="status-date">Registered 2026</span>
+        <span class="status-tag status-registered">Account Registered</span>
+      </div>
+      <div class="ledger-row">
+        <div>
+          <div class="ledger-name">Supermicro Channel Partnership</div>
+          <div class="ledger-desc">Reseller application submitted following Open Storage Summit 2026</div>
+        </div>
+        <span class="status-date">Submitted 2026</span>
+        <span class="status-tag status-pending">Application Submitted</span>
+      </div>
+      <div class="ledger-row">
+        <div>
+          <div class="ledger-name">GSA Multiple Award Schedule</div>
+          <div class="ledger-desc">Federal contracting infrastructure in development</div>
+        </div>
+        <span class="status-date">In progress</span>
+        <span class="status-tag status-pending">In Development</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="government">
+    <div class="gov">
+      <div>
+        <span class="eyebrow" style="color:var(--rust);">Federal Government Channel</span>
+        <h2>Built for agency procurement, not just retail.</h2>
+        <p>Boxxy Corporation is standing up SAM.gov registration, small-business certification review, and TAA / NDAA 889 compliance alongside its GSA Schedule application — so agencies can buy AI infrastructure hardware through a vendor built for the requirements.</p>
+      </div>
+      <div class="gov-stats">
+        <div class="gstat"><b>4,011</b><span>U.S. data centers as of March 2026</span></div>
+        <div class="gstat"><b>3×</b><span>projected data center demand by 2030</span></div>
+        <div class="gstat"><b>966%</b><span>growth in obligated federal AI contract value, 2024–2026</span></div>
+        <div class="gstat"><b>~34%</b><span>of federal AI contracts are small-business set-asides</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>Boxxy Corporation</h4>
+        <p style="color:var(--paper); max-width:280px;">AI infrastructure hardware distribution for commercial and federal government buyers.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="mailto:info@boxxycorporation.com">info@boxxycorporation.com</a>
+        <a href="tel:+12407551944">(240) 755-1944</a>
+        <p>3465 Fort Meade Rd, Ste 333<br>Laurel, MD 20724</p>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#capabilities">Hardware</a>
+        <a href="#status">Partner Status</a>
+        <a href="#government">Government</a>
+        <a href="https://boxxystore.com">Boxxy Store (Apparel)</a>
+      </div>
+    </div>
+    <div class="foot-legal">Boxxy Corporation is a Maryland close corporation — Department ID D25895335. &copy; 2026.</div>
+  </div>
+</footer>
+
+</body>
+</html>
