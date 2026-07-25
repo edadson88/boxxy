@@ -3,172 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Boxxy Corporation — AI Infrastructure Hardware Distribution</title>
+<title>Boxxy Corporation — Enterprise AI Infrastructure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#14181C;
-    --ink-soft:#1D2227;
-    --paper:#F1EDE3;
-    --paper-dim:#E4DFD1;
-    --steel:#3D5A73;
-    --steel-light:#5C7D98;
-    --rust:#C1502E;
-    --graphite:#2A2E33;
-    --muted:#8B8F94;
-    --line: rgba(241,237,227,0.14);
+    --navy:#0A1730;
+    --navy-deep:#060F22;
+    --white:#FFFFFF;
+    --paper:#F6F8FB;
+    --blue:#2F6FED;
+    --blue-glow:#4C8CFF;
+    --ink:#0F1B33;
+    --muted:#5B6B85;
+    --line:#E4E9F2;
+    --line-dark: rgba(255,255,255,0.10);
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
   body{
-    background:var(--ink);
-    color:var(--paper);
-    font-family:'IBM Plex Sans', sans-serif;
-    line-height:1.5;
+    background:var(--white);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  .wrap{max-width:1200px; margin:0 auto; padding:0 32px;}
   a{color:inherit; text-decoration:none;}
+  h1,h2,h3{font-family:'Sora', sans-serif; letter-spacing:-0.015em; color:var(--ink);}
   .eyebrow{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--rust);
+    font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--blue); font-weight:500;
   }
-  h1,h2,h3{font-family:'Space Grotesk', sans-serif; font-weight:700; letter-spacing:-0.01em; color:var(--paper);}
+  .eyebrow.on-dark{color:var(--blue-glow);}
 
   /* ---------- HEADER ---------- */
   header{
-    position:sticky; top:0; z-index:50;
-    background:rgba(20,24,28,0.92);
-    backdrop-filter:blur(8px);
+    position:sticky; top:0; z-index:100;
+    background:rgba(255,255,255,0.9); backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
-  .nav{display:flex; align-items:center; justify-content:space-between; padding:20px 0;}
-  .logo{display:flex; align-items:center; gap:10px; font-family:'Space Grotesk'; font-weight:700; font-size:19px; letter-spacing:-0.01em; color:var(--paper);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:18px 0;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Sora'; font-weight:700; font-size:18px; color:var(--ink);}
   .logo-mark{
-    width:30px; height:30px; border:1.5px solid var(--paper); border-radius:3px;
+    width:32px; height:32px; border-radius:7px;
+    background:linear-gradient(135deg, var(--blue), var(--navy));
     display:flex; align-items:center; justify-content:center;
-    font-family:'IBM Plex Mono'; font-size:12px; font-weight:600;
+    color:#fff; font-family:'Sora'; font-weight:700; font-size:14px;
   }
-  nav.links{display:flex; gap:36px; font-size:14px; color:var(--muted);}
-  nav.links a:hover{color:var(--paper);}
-  .cta-btn{
-    font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.06em; text-transform:uppercase;
-    border:1px solid var(--paper); padding:10px 18px; border-radius:2px;
-    transition:background .18s, color .18s;
+  nav.links{display:flex; gap:34px; font-size:14px; font-weight:500; color:var(--muted);}
+  nav.links a:hover{color:var(--ink);}
+  .btn{
+    font-family:'Inter'; font-size:13.5px; font-weight:600; padding:11px 20px; border-radius:7px;
+    transition:all .18s;
   }
-  .cta-btn:hover{background:var(--paper); color:var(--ink);}
+  .btn-primary{background:var(--blue); color:#fff;}
+  .btn-primary:hover{background:#2559C7;}
+  .btn-outline{border:1.5px solid var(--line); color:var(--ink);}
+  .btn-outline:hover{border-color:var(--blue); color:var(--blue);}
+  .btn-outline.on-dark{border-color:rgba(255,255,255,0.25); color:#fff;}
+  .btn-outline.on-dark:hover{border-color:var(--blue-glow); color:var(--blue-glow);}
 
   /* ---------- HERO ---------- */
   .hero{
-    padding:96px 0 80px;
-    display:grid; grid-template-columns:1.15fr 0.85fr; gap:64px; align-items:start;
+    position:relative; background:var(--navy); color:#fff; overflow:hidden;
+    padding:120px 0 100px;
   }
-  .hero h1{font-size:52px; line-height:1.05; margin:18px 0 22px; max-width:560px;}
-  .hero p.lede{font-size:17px; color:#C9C4B6; max-width:480px; margin-bottom:34px;}
+  .hero-grid{
+    position:absolute; inset:0; opacity:0.5;
+  }
+  .hero-content{position:relative; z-index:2; max-width:760px;}
+  .hero h1{font-size:54px; line-height:1.08; font-weight:700; margin:20px 0 26px; color:#fff;}
+  .hero p.lede{font-size:18px; color:#B7C2DB; max-width:600px; margin-bottom:38px;}
   .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
-  .btn-primary{
-    background:var(--rust); color:var(--paper); font-family:'IBM Plex Mono'; font-size:13px;
-    letter-spacing:0.04em; text-transform:uppercase; padding:14px 22px; border-radius:2px;
-    transition:filter .18s;
-  }
-  .btn-primary:hover{filter:brightness(1.12);}
-  .btn-secondary{
-    border:1px solid var(--steel-light); color:var(--paper); font-family:'IBM Plex Mono'; font-size:13px;
-    letter-spacing:0.04em; text-transform:uppercase; padding:14px 22px; border-radius:2px;
-  }
-  .btn-secondary:hover{border-color:var(--paper);}
-
-  /* Manifest card */
-  .manifest{
-    background:var(--paper); color:var(--graphite); border-radius:3px;
-    position:relative; box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
-    transform:rotate(0.6deg);
-  }
-  .manifest-head{
-    display:flex; justify-content:space-between; align-items:center;
-    padding:16px 20px; border-bottom:1px dashed #C7C0AE;
-    font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel);
-  }
-  .manifest-body{padding:6px 20px 14px;}
-  .m-row{
-    display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:baseline;
-    padding:13px 0; border-bottom:1px solid #DED8C7; font-size:14px;
-  }
-  .m-row:last-child{border-bottom:none;}
-  .m-code{font-family:'IBM Plex Mono'; font-size:12px; color:var(--steel); white-space:nowrap;}
-  .m-name{font-weight:600;}
-  .m-note{font-family:'IBM Plex Mono'; font-size:11px; color:var(--muted); text-align:right;}
-  .stamp{
-    position:absolute; top:-14px; right:-10px;
-    width:86px; height:86px; border-radius:50%;
-    border:2.5px solid var(--rust); color:var(--rust);
-    display:flex; align-items:center; justify-content:center; text-align:center;
-    font-family:'IBM Plex Mono'; font-size:9.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;
-    transform:rotate(-14deg);
-    background:rgba(193,80,46,0.04);
-    line-height:1.25;
-  }
 
   /* ---------- SECTION SHELL ---------- */
-  section{padding:88px 0;}
-  .section-head{max-width:640px; margin-bottom:52px;}
-  .section-head h2{font-size:34px; margin-top:14px;}
-  .section-head p{color:#C9C4B6; margin-top:14px; font-size:15.5px;}
+  section{padding:100px 0;}
+  section.on-navy{background:var(--navy); color:#fff;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:36px; margin-top:14px; font-weight:700;}
+  .section-head p{color:var(--muted); margin-top:16px; font-size:16px;}
+  section.on-navy .section-head p{color:#AEB9D1;}
 
-  /* ---------- CAPABILITIES GRID ---------- */
-  .cap-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
-  .cap-card{background:var(--ink); padding:30px 24px; transition:background .2s;}
-  .cap-card:hover{background:var(--ink-soft);}
-  .cap-num{font-family:'IBM Plex Mono'; font-size:11px; color:var(--rust); letter-spacing:0.08em;}
-  .cap-card h3{font-size:19px; margin:14px 0 10px; color:var(--paper);}
-  .cap-card p{font-size:13.5px; color:var(--muted); line-height:1.55;}
-
-  /* ---------- STATUS LEDGER ---------- */
-  .ledger{border:1px solid var(--line); border-radius:3px; overflow:hidden;}
-  .ledger-row{
-    display:grid; grid-template-columns:1fr auto auto; gap:18px; align-items:center;
-    padding:22px 26px; border-bottom:1px solid var(--line);
+  /* ---------- WHAT WE DO ---------- */
+  .service-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+  .service-card{background:#fff; padding:36px 30px;}
+  .service-icon{
+    width:44px; height:44px; border-radius:10px; background:rgba(47,111,237,0.08);
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px;
   }
-  .ledger-row:last-child{border-bottom:none;}
-  .ledger-name{font-weight:600; font-size:16px; color:var(--paper);}
-  .ledger-desc{font-size:13px; color:var(--muted); margin-top:4px;}
-  .status-tag{
-    font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
-    padding:7px 12px; border-radius:2px; white-space:nowrap;
-  }
-  .status-pending{border:1px solid #8B6F3F; color:#D8B577;}
-  .status-registered{border:1px solid var(--steel-light); color:var(--steel-light);}
-  .status-date{font-family:'IBM Plex Mono'; font-size:11px; color:var(--muted); white-space:nowrap;}
+  .service-card h3{font-size:19px; margin-bottom:10px; font-weight:700;}
+  .service-card p{font-size:14px; color:var(--muted); line-height:1.6;}
 
-  /* ---------- GOV STRIP ---------- */
-  .gov{background:var(--paper); color:var(--graphite); border-radius:3px; padding:52px 48px; display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center;}
-  .gov h2{font-size:28px; color:var(--ink);}
-  .gov p{font-size:14.5px; color:#4B4F53; margin-top:14px; max-width:440px;}
-  .gov-stats{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
-  .gstat{border-top:2px solid var(--rust); padding-top:10px;}
-  .gstat b{font-family:'Space Grotesk'; font-size:26px; display:block;}
-  .gstat span{font-size:12px; color:#6B6F73;}
+  /* ---------- INDUSTRIES ---------- */
+  .industry-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;}
+  .industry-chip{
+    border:1px solid var(--line); border-radius:10px; padding:22px 18px;
+    font-family:'Sora'; font-weight:600; font-size:14.5px; color:var(--ink);
+    display:flex; align-items:center; gap:12px; transition:border-color .18s;
+  }
+  .industry-chip:hover{border-color:var(--blue);}
+  .industry-dot{width:8px; height:8px; border-radius:50%; background:var(--blue); flex-shrink:0;}
+
+  /* ---------- WHY BOXXY ---------- */
+  .why-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px 40px;}
+  .why-item{display:flex; align-items:flex-start; gap:14px; padding:4px 0;}
+  .why-check{
+    width:24px; height:24px; border-radius:50%; background:rgba(76,140,255,0.15);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;
+  }
+  .why-item span.label{font-family:'Sora'; font-weight:600; font-size:15.5px;}
+
+  /* ---------- TECH EXPERTISE ---------- */
+  .tech-pills{display:flex; flex-wrap:wrap; gap:10px;}
+  .pill{
+    font-family:'JetBrains Mono'; font-size:12.5px; padding:9px 16px; border-radius:20px;
+    border:1px solid rgba(255,255,255,0.16); color:#D7DEEC;
+  }
+
+  /* ---------- RESEARCH VISION ---------- */
+  .vision{
+    background:var(--paper); border-radius:18px; padding:64px 56px;
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:48px; align-items:center;
+  }
+  .vision h2{font-size:30px; margin-bottom:0;}
+  .vision p{font-size:16.5px; color:var(--muted); line-height:1.7;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-band{
+    background:linear-gradient(135deg, var(--navy), var(--navy-deep));
+    border-radius:18px; padding:60px 56px; color:#fff;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:32px;
+  }
+  .contact-band h2{color:#fff; font-size:28px; margin-bottom:8px;}
+  .contact-band p{color:#AEB9D1; font-size:14.5px;}
+  .contact-links{display:flex; flex-direction:column; gap:10px; font-size:14.5px;}
+  .contact-links a{color:#D7DEEC;}
+  .contact-links a:hover{color:#fff;}
 
   /* ---------- FOOTER ---------- */
   footer{border-top:1px solid var(--line); padding:48px 0 40px;}
-  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px; margin-bottom:36px;}
-  .foot-col h4{font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:14px;}
-  .foot-col a, .foot-col p{display:block; font-size:14px; color:#C9C4B6; margin-bottom:8px;}
-  .foot-legal{font-family:'IBM Plex Mono'; font-size:11px; color:var(--muted); border-top:1px solid var(--line); padding-top:24px;}
+  .foot-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;}
+  .foot-links{display:flex; gap:26px; flex-wrap:wrap; font-size:13.5px; color:var(--muted);}
+  .foot-links a:hover{color:var(--ink);}
+  .foot-legal{font-size:12.5px; color:var(--muted); margin-top:24px;}
 
-  @media (max-width:880px){
-    .hero{grid-template-columns:1fr; padding-top:48px;}
+  @media (max-width:900px){
     .hero h1{font-size:38px;}
-    .cap-grid{grid-template-columns:1fr 1fr;}
-    .gov{grid-template-columns:1fr;}
-    .foot-grid{grid-template-columns:1fr;}
-    .ledger-row{grid-template-columns:1fr; row-gap:10px;}
-    .manifest{transform:none;}
+    .service-grid{grid-template-columns:1fr;}
+    .industry-grid{grid-template-columns:1fr 1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .vision{grid-template-columns:1fr; padding:40px 28px;}
+    .contact-band{flex-direction:column; align-items:flex-start; padding:40px 28px;}
   }
 </style>
 </head>
@@ -178,169 +164,223 @@
   <div class="wrap nav">
     <div class="logo"><span class="logo-mark">B</span> BOXXY CORPORATION</div>
     <nav class="links">
-      <a href="#capabilities">Hardware</a>
-      <a href="#status">Partner Status</a>
-      <a href="#government">Government</a>
+      <a href="#what-we-do">What We Do</a>
+      <a href="#industries">Industries</a>
+      <a href="#why-boxxy">Why Boxxy</a>
       <a href="#contact">Contact</a>
     </nav>
+    <a class="btn btn-primary" href="#contact">Request a Consultation</a>
   </div>
 </header>
 
-<div class="wrap">
-
-  <section class="hero" style="padding-bottom:40px;">
-    <div>
-      <span class="eyebrow">Manifest 001 — AI Infrastructure Hardware</span>
-      <h1>Sourcing, and reselling, the compute the AI buildout runs on.</h1>
-      <p class="lede">Boxxy Corporation supplies NVIDIA, Supermicro, Intel, and Apple hardware to commercial buyers and U.S. Federal Agencies — with the compliance groundwork already underway.</p>
-      <div class="hero-ctas">
-        <a class="btn-primary" href="#status">View Partner Status</a>
-      </div>
+<section class="hero">
+  <svg class="hero-grid" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#2F6FED" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#2F6FED" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g stroke="#3A5488" stroke-width="1" opacity="0.5">
+      <line x1="0" y1="90" x2="1200" y2="90"/>
+      <line x1="0" y1="220" x2="1200" y2="220"/>
+      <line x1="0" y1="350" x2="1200" y2="350"/>
+      <line x1="0" y1="480" x2="1200" y2="480"/>
+      <line x1="0" y1="610" x2="1200" y2="610"/>
+      <line x1="150" y1="0" x2="150" y2="700"/>
+      <line x1="380" y1="0" x2="380" y2="700"/>
+      <line x1="610" y1="0" x2="610" y2="700"/>
+      <line x1="840" y1="0" x2="840" y2="700"/>
+      <line x1="1050" y1="0" x2="1050" y2="700"/>
+    </g>
+    <rect x="700" y="60" width="420" height="500" fill="url(#fade)"/>
+    <g fill="#4C8CFF">
+      <circle cx="840" cy="220" r="4"/>
+      <circle cx="1050" cy="350" r="5"/>
+      <circle cx="610" cy="480" r="3.5"/>
+      <circle cx="950" cy="90" r="3"/>
+      <circle cx="1130" cy="480" r="4"/>
+    </g>
+    <g stroke="#4C8CFF" stroke-width="1.4" opacity="0.7">
+      <path d="M840 220 L1050 350" fill="none"/>
+      <path d="M1050 350 L1130 480" fill="none"/>
+      <path d="M610 480 L840 220" fill="none"/>
+      <path d="M950 90 L840 220" fill="none"/>
+    </g>
+    <g stroke="#2F6FED" stroke-width="1" opacity="0.4">
+      <rect x="900" y="180" width="60" height="80" rx="4" fill="none"/>
+      <rect x="980" y="300" width="60" height="90" rx="4" fill="none"/>
+      <rect x="1060" y="200" width="60" height="70" rx="4" fill="none"/>
+    </g>
+  </svg>
+  <div class="wrap hero-content">
+    <span class="eyebrow on-dark">Enterprise AI Infrastructure</span>
+    <h1>Building the infrastructure powering the next generation of artificial intelligence.</h1>
+    <p class="lede">We design and deploy enterprise AI infrastructure, high-performance computing, cloud platforms, and secure data solutions that help organizations innovate at scale.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#contact">Request a Consultation</a>
+      <a class="btn btn-outline on-dark" href="#what-we-do">Explore Solutions</a>
     </div>
+  </div>
+</section>
 
-    <div class="manifest">
-      <div class="stamp">Est.<br>2025<br>MD</div>
-      <div class="manifest-head">
-        <span>Line-Item Manifest</span>
-        <span>D25895335</span>
-      </div>
-      <div class="manifest-body">
-        <div class="m-row">
-          <span class="m-code">NV-01</span>
-          <span class="m-name">NVIDIA</span>
-          <span class="m-note">GPU / DGX / HGX</span>
-        </div>
-        <div class="m-row">
-          <span class="m-code">SM-02</span>
-          <span class="m-name">Supermicro</span>
-          <span class="m-note">Rack Servers</span>
-        </div>
-        <div class="m-row">
-          <span class="m-code">IN-03</span>
-          <span class="m-name">Intel</span>
-          <span class="m-note">CPU / Edge</span>
-        </div>
-        <div class="m-row">
-          <span class="m-code">AP-04</span>
-          <span class="m-name">Apple</span>
-          <span class="m-note">Endpoint Devices</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="capabilities">
-    <div class="section-head">
-      <span class="eyebrow">What We Distribute</span>
-      <h2>Four brand lines, one supply chain.</h2>
-      <p>Boxxy Corporation operates as a value-added reseller, not a manufacturer — sourced through authorized channels and configured for the buyer's environment.</p>
-    </div>
-    <div class="cap-grid">
-      <div class="cap-card">
-        <span class="cap-num">01 / NVIDIA</span>
-        <h3>Data Center GPUs</h3>
-        <p>H-series and B-series accelerators, DGX and HGX systems, and NVLink / InfiniBand networking for AI training and inference workloads.</p>
-      </div>
-      <div class="cap-card">
-        <span class="cap-num">02 / SUPERMICRO</span>
-        <h3>GPU-Optimized Servers</h3>
-        <p>Rack-scale systems built to NVIDIA reference designs, sized for data center operators and government facilities.</p>
-      </div>
-      <div class="cap-card">
-        <span class="cap-num">03 / INTEL</span>
-        <h3>Server &amp; Edge Compute</h3>
-        <p>Xeon-class processors and embedded compute hardware for enterprise IT and edge deployment.</p>
-      </div>
-      <div class="cap-card">
-        <span class="cap-num">04 / APPLE</span>
-        <h3>Endpoint Devices</h3>
-        <p>Desktop, laptop, and workstation-class devices for end-user computing refresh programs.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="status">
-    <div class="section-head">
-      <span class="eyebrow">Where Things Stand</span>
-      <h2>Partner status, plainly stated.</h2>
-      <p>We'd rather show you the real state of each application than round up. This ledger updates as each one clears.</p>
-    </div>
-    <div class="ledger">
-      <div class="ledger-row">
-        <div>
-          <div class="ledger-name">NVIDIA Partner Network</div>
-          <div class="ledger-desc">Solution Provider track — application submitted, pending approval</div>
-        </div>
-        <span class="status-date">Submitted 2026</span>
-        <span class="status-tag status-pending">Application Submitted</span>
-      </div>
-      <div class="ledger-row">
-        <div>
-          <div class="ledger-name">Intel Partner Alliance</div>
-          <div class="ledger-desc">Business account registered under our corporate domain — formal enrollment next</div>
-        </div>
-        <span class="status-date">Registered 2026</span>
-        <span class="status-tag status-registered">Account Registered</span>
-      </div>
-      <div class="ledger-row">
-        <div>
-          <div class="ledger-name">Supermicro Channel Partnership</div>
-          <div class="ledger-desc">Reseller application submitted following Open Storage Summit 2026</div>
-        </div>
-        <span class="status-date">Submitted 2026</span>
-        <span class="status-tag status-pending">Application Submitted</span>
-      </div>
-      <div class="ledger-row">
-        <div>
-          <div class="ledger-name">GSA Multiple Award Schedule</div>
-          <div class="ledger-desc">Federal contracting infrastructure in development</div>
-        </div>
-        <span class="status-date">In progress</span>
-        <span class="status-tag status-pending">In Development</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="government">
-    <div class="gov">
-      <div>
-        <span class="eyebrow" style="color:var(--rust);">Federal Government Channel</span>
-        <h2>Built for agency procurement, not just retail.</h2>
-        <p>Boxxy Corporation is standing up SAM.gov registration, small-business certification review, and TAA / NDAA 889 compliance alongside its GSA Schedule application — so agencies can buy AI infrastructure hardware through a vendor built for the requirements.</p>
-      </div>
-      <div class="gov-stats">
-        <div class="gstat"><b>4,011</b><span>U.S. data centers as of March 2026</span></div>
-        <div class="gstat"><b>3×</b><span>projected data center demand by 2030</span></div>
-        <div class="gstat"><b>966%</b><span>growth in obligated federal AI contract value, 2024–2026</span></div>
-        <div class="gstat"><b>~34%</b><span>of federal AI contracts are small-business set-asides</span></div>
-      </div>
-    </div>
-  </section>
-
-</div>
-
-<footer id="contact">
+<section id="what-we-do">
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-col">
-        <h4>Boxxy Corporation</h4>
-        <p style="color:var(--paper); max-width:280px;">AI infrastructure hardware distribution for commercial and federal government buyers.</p>
+    <div class="section-head">
+      <span class="eyebrow">What We Do</span>
+      <h2>Infrastructure built for how AI actually runs.</h2>
+      <p>Five practice areas, one goal: giving organizations the compute, cloud, and security foundation to build and deploy AI responsibly.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z" stroke="#2F6FED" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Artificial Intelligence Infrastructure</h3>
+        <p>Build scalable AI platforms optimized for training, inference, and enterprise deployment.</p>
       </div>
-      <div class="foot-col">
-        <h4>Contact</h4>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 18V6a2 2 0 012-2h12a2 2 0 012 2v12M4 18a2 2 0 002 2h12a2 2 0 002-2M4 18h16M8 22h8" stroke="#2F6FED" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h3>High-Performance Computing</h3>
+        <p>Accelerate scientific computing, engineering simulations, and AI workloads with advanced GPU and CPU infrastructure.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6.5 17a4.5 4.5 0 01-.5-8.98A6 6 0 0117.5 8a4 4 0 01.5 7.94M8 14l4 4 4-4M12 18v-8" stroke="#2F6FED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Cloud Architecture</h3>
+        <p>Design secure, resilient cloud environments across Azure, AWS, and hybrid infrastructure.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z" stroke="#2F6FED" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Cybersecurity</h3>
+        <p>Protect enterprise systems with modern security architecture, monitoring, identity management, and compliance.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9.5 3a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM19 19l-4.35-4.35" stroke="#2F6FED" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Research &amp; Development</h3>
+        <p>Explore emerging technologies in AI, advanced computing, automation, and digital transformation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="industries" style="background:var(--paper);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Industries</span>
+      <h2>Industries we're built to serve.</h2>
+      <p>Our infrastructure approach is designed to meet the compliance, scale, and security demands of these sectors.</p>
+    </div>
+    <div class="industry-grid">
+      <div class="industry-chip"><span class="industry-dot"></span>Government</div>
+      <div class="industry-chip"><span class="industry-dot"></span>Healthcare</div>
+      <div class="industry-chip"><span class="industry-dot"></span>Financial Services</div>
+      <div class="industry-chip"><span class="industry-dot"></span>Manufacturing</div>
+      <div class="industry-chip"><span class="industry-dot"></span>Education</div>
+      <div class="industry-chip"><span class="industry-dot"></span>Research Institutions</div>
+      <div class="industry-chip"><span class="industry-dot"></span>Technology Companies</div>
+      <div class="industry-chip"><span class="industry-dot"></span>Energy</div>
+    </div>
+  </div>
+</section>
+
+<section id="why-boxxy">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why Boxxy</span>
+      <h2>An enterprise-first approach to AI infrastructure.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item"><div class="why-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#2F6FED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="label">Enterprise-grade architecture</span></div>
+      <div class="why-item"><div class="why-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#2F6FED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="label">AI-first approach</span></div>
+      <div class="why-item"><div class="why-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#2F6FED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="label">Secure-by-design solutions</span></div>
+      <div class="why-item"><div class="why-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#2F6FED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="label">Scalable cloud infrastructure</span></div>
+      <div class="why-item"><div class="why-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#2F6FED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="label">Research-driven innovation</span></div>
+      <div class="why-item"><div class="why-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#2F6FED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="label">Experienced engineering methodology</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="on-navy">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow on-dark">Technology Expertise</span>
+      <h2 style="color:#fff;">The stack we build with.</h2>
+    </div>
+    <div class="tech-pills">
+      <span class="pill">Artificial Intelligence</span>
+      <span class="pill">Machine Learning</span>
+      <span class="pill">Large Language Models</span>
+      <span class="pill">NVIDIA GPU Computing</span>
+      <span class="pill">Kubernetes</span>
+      <span class="pill">Azure</span>
+      <span class="pill">AWS</span>
+      <span class="pill">Microsoft 365</span>
+      <span class="pill">Linux</span>
+      <span class="pill">Windows Server</span>
+      <span class="pill">VMware</span>
+      <span class="pill">Docker</span>
+      <span class="pill">Python</span>
+      <span class="pill">SQL</span>
+      <span class="pill">Cybersecurity</span>
+      <span class="pill">Data Engineering</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="vision">
+      <div>
+        <span class="eyebrow">Research Vision</span>
+        <h2 style="margin-top:14px;">Advancing AI, responsibly.</h2>
+      </div>
+      <p>Boxxy Corporation is committed to advancing artificial intelligence, cloud computing, and high-performance computing through research, engineering excellence, and innovative infrastructure solutions. Our mission is to help organizations harness advanced technologies securely and responsibly.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0;">
+  <div class="wrap">
+    <div class="contact-band">
+      <div>
+        <span class="eyebrow on-dark">Contact</span>
+        <h2>BOXXY CORPORATION</h2>
+        <p>Enterprise AI Infrastructure · Cloud Engineering · High-Performance Computing</p>
+      </div>
+      <div class="contact-links">
         <a href="mailto:info@boxxycorporation.com">info@boxxycorporation.com</a>
         <a href="tel:+12407551944">(240) 755-1944</a>
-        <p>3465 Fort Meade Rd, Ste 333<br>Laurel, MD 20724</p>
-      </div>
-      <div class="foot-col">
-        <h4>Company</h4>
-        <a href="#capabilities">Hardware</a>
-        <a href="#status">Partner Status</a>
-        <a href="#government">Government</a>
-        <a href="https://boxxystore.com">Boxxy Store (Apparel)</a>
+        <a href="https://boxxycorporation.com">boxxycorporation.com</a>
       </div>
     </div>
-    <div class="foot-legal">Boxxy Corporation is a Maryland close corporation — Department ID D25895335. &copy; 2026.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="logo"><span class="logo-mark">B</span> BOXXY CORPORATION</div>
+      <div class="foot-links">
+        <a href="#what-we-do">Services</a>
+        <a href="#industries">Industries</a>
+        <a href="#why-boxxy">About</a>
+        <a href="#">Research</a>
+        <a href="#">Careers</a>
+        <a href="#">Investor Relations</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot-legal">Boxxy Corporation is a Maryland close corporation — Department ID D25895335. 3465 Fort Meade Rd, Ste 333, Laurel, MD 20724. &copy; 2026.</div>
   </div>
 </footer>
 
