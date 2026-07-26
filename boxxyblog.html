@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Boxxy Corporation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1730; --navy-deep:#060F22; --white:#FFFFFF; --paper:#F6F8FB;
+    --blue:#2F6FED; --blue-glow:#4C8CFF; --ink:#0F1B33; --muted:#5B6B85; --line:#E4E9F2;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--white); color:var(--ink); font-family:'Inter', sans-serif; line-height:1.7; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:820px; margin:0 auto; padding:0 32px;}
+  a{color:var(--blue); text-decoration:none;}
+  h1,h2,h3{font-family:'Sora', sans-serif; letter-spacing:-0.015em; color:var(--ink);}
+  .eyebrow{font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--blue); font-weight:500;}
+  .eyebrow.on-dark{color:var(--blue-glow);}
+
+  header{position:sticky; top:0; z-index:100; background:rgba(255,255,255,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:18px 0; max-width:1200px; margin:0 auto; padding-left:32px; padding-right:32px;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Sora'; font-weight:700; font-size:18px; color:var(--ink);}
+  .logo-mark{width:32px; height:32px; border-radius:7px; background:linear-gradient(135deg, var(--blue), var(--navy)); display:flex; align-items:center; justify-content:center; color:#fff; font-family:'Sora'; font-weight:700; font-size:14px;}
+  .back-link{font-family:'Inter'; font-size:14px; font-weight:600; color:var(--muted);}
+  .back-link:hover{color:var(--blue); text-decoration:none;}
+
+  .hero-band{background:var(--navy); color:#fff; padding:72px 0 56px;}
+  .hero-band h1{color:#fff; font-size:40px; margin-top:14px;}
+  .hero-band .lede{color:#B7C2DB; font-size:16.5px; margin-top:16px; max-width:560px;}
+
+  main{padding:72px 0 100px;}
+
+  article{padding-bottom:64px; margin-bottom:64px; border-bottom:1px solid var(--line);}
+  article:last-child{border-bottom:none; margin-bottom:0;}
+  .post-meta{font-family:'JetBrains Mono'; font-size:12px; color:var(--muted); margin-bottom:10px; display:flex; gap:14px; align-items:center;}
+  .post-tag{background:rgba(47,111,237,0.08); color:var(--blue); padding:4px 10px; border-radius:5px; font-size:11px;}
+  article h2{font-size:27px; margin-bottom:18px; line-height:1.25;}
+  article p{font-size:16px; color:#3A4560; margin-bottom:16px;}
+  article h3{font-size:18px; margin:26px 0 12px;}
+  article ul{margin:0 0 16px 22px; color:#3A4560; font-size:16px;}
+  article li{margin-bottom:8px;}
+  .source-note{font-size:12.5px; color:var(--muted); margin-top:20px; font-style:italic;}
+
+  .cta-band{
+    background:linear-gradient(135deg, var(--navy), var(--navy-deep)); border-radius:18px;
+    padding:52px 48px; color:#fff; text-align:center; margin-top:16px;
+  }
+  .cta-band h2{color:#fff; font-size:24px; margin-bottom:10px;}
+  .cta-band p{color:#AEB9D1; font-size:15px; margin-bottom:24px;}
+  .btn-primary{
+    display:inline-block; background:var(--blue); color:#fff; font-weight:600; font-size:14px;
+    padding:13px 26px; border-radius:8px;
+  }
+  .btn-primary:hover{background:#2559C7; text-decoration:none;}
+
+  footer{border-top:1px solid var(--line); padding:40px 0;}
+  .foot-legal{font-size:12.5px; color:var(--muted); text-align:center;}
+
+  @media (max-width:700px){
+    .hero-band h1{font-size:28px;}
+    article h2{font-size:23px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><span class="logo-mark">B</span> BOXXY CORPORATION</div>
+    <a class="back-link" href="index.html">← Back to Home</a>
+  </div>
+</header>
+
+<div class="hero-band">
+  <div class="wrap">
+    <span class="eyebrow on-dark">Blog</span>
+    <h1>Notes on AI infrastructure.</h1>
+    <p class="lede">Perspective on the compute, cloud, and security decisions behind building and running AI at enterprise scale.</p>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <article>
+      <div class="post-meta"><span class="post-tag">AI Infrastructure</span><span>July 2026</span></div>
+      <h2>What the Desktop AI Supercomputer Actually Changes for Enterprise Teams</h2>
+      <p>Desktop-class AI supercomputers have moved from novelty to genuine infrastructure decision. NVIDIA's DGX Station line, for example, pairs a Blackwell-generation GPU with a Grace CPU over a high-bandwidth chip-to-chip interconnect, giving a single desk-side system a large coherent memory pool — reported in the hundreds of gigabytes — shared between GPU and CPU. That architecture is built specifically to let large models and long-running AI agents run locally, with the stated goal of supporting frontier-scale models without immediately reaching for a data center or cloud cluster.</p>
+      <p>For enterprise infrastructure teams, this matters less as a novelty and more as an addition to the toolkit. A few practical implications worth thinking through:</p>
+      <h3>Where local, high-memory desktops actually fit</h3>
+      <ul>
+        <li><strong>Iteration speed for researchers and developers.</strong> Fine-tuning and experimentation cycles that would otherwise queue for shared cluster time can move to a dedicated local system, shortening the loop between an idea and a result.</li>
+        <li><strong>Data locality and control.</strong> For organizations working with sensitive or regulated data, keeping model development on a local, air-gappable system can simplify the compliance story compared to moving data into a shared or multi-tenant cloud environment.</li>
+        <li><strong>A bridge, not a replacement, for data center compute.</strong> These systems are explicitly designed to hand off to larger data center or cloud infrastructure once a model is ready to scale — the architecture is meant to complement a broader compute strategy, not substitute for one.</li>
+      </ul>
+      <h3>What it means for infrastructure planning</h3>
+      <p>The practical question this raises for any organization building an AI compute strategy isn't "cloud or on-prem" as a binary choice — it's how to architect a path between local development hardware, on-premises clusters, and elastic cloud capacity so that work moves cleanly between all three as a project matures. That's an integration and architecture problem as much as a procurement one, and it's exactly the kind of decision we work through with organizations evaluating their AI infrastructure roadmap.</p>
+      <p class="source-note">Technical details referenced from NVIDIA's public DGX Station product page.</p>
+    </article>
+
+    <article>
+      <div class="post-meta"><span class="post-tag">Cloud Architecture</span><span>July 2026</span></div>
+      <h2>Why On-Premises Still Matters in a Cloud-First AI Era</h2>
+      <p>The default assumption in a lot of AI infrastructure conversations is that cloud is simply the answer — elastic, managed, someone else's problem to keep running. That's often true for variable, bursty workloads. But as organizations move from AI experimentation into sustained production use, a purely cloud-first posture starts to run into real constraints that are worth naming plainly.</p>
+      <h3>Where cloud-only strategies get expensive or awkward</h3>
+      <ul>
+        <li><strong>Sustained, predictable workloads.</strong> Training and inference workloads that run continuously at high utilization are often cheaper to own than to rent indefinitely — the crossover point depends on utilization, but it's a real calculation, not a given in cloud's favor.</li>
+        <li><strong>Data gravity and compliance.</strong> Government and regulated-industry workloads frequently have data residency, sovereignty, or access-control requirements that are simpler to satisfy with infrastructure you directly control.</li>
+        <li><strong>Latency-sensitive or air-gapped use cases.</strong> Some workloads genuinely need to run close to where data is generated, or fully disconnected from the public internet — neither is a natural fit for shared cloud infrastructure.</li>
+      </ul>
+      <h3>The realistic answer is hybrid, architected deliberately</h3>
+      <p>Very few organizations we talk to actually want an all-or-nothing answer, and the infrastructure doesn't have to force one. The more durable approach is designing hybrid architecture on purpose from the start: on-premises or colocated infrastructure for steady-state, compliance-sensitive, or latency-critical workloads, with cloud capacity architected in for burst training, disaster recovery, and geographic reach. Getting that split right — and building the networking, identity, and data pipeline that lets workloads move between the two without friction — is most of the actual engineering work in a hybrid AI infrastructure strategy.</p>
+    </article>
+
+    <article>
+      <div class="post-meta"><span class="post-tag">Cybersecurity</span><span>July 2026</span></div>
+      <h2>Secure-by-Design: What AI Infrastructure Compliance Actually Requires</h2>
+      <p>"Secure-by-design" gets used as a tagline more often than it gets defined. For AI infrastructure specifically — and especially for organizations selling into government or regulated industries — it has a fairly concrete meaning: security and compliance requirements are built into the architecture decisions themselves, not bolted on as a review step before launch.</p>
+      <h3>What that looks like in practice</h3>
+      <ul>
+        <li><strong>Identity and access management from day one.</strong> Who — and what service — can reach a model, a dataset, or a training pipeline needs to be an architectural decision made early, not a policy applied after the system is already built.</li>
+        <li><strong>Network segmentation around sensitive workloads.</strong> Training data, model weights, and inference endpoints often warrant different network trust zones, particularly when some of that data is regulated or classified.</li>
+        <li><strong>Hardware-level trust, where it's available.</strong> Increasingly, AI infrastructure hardware includes features like hardware root of trust and secure boot at the platform level — using those capabilities, rather than relying purely on software controls, meaningfully raises the security floor.</li>
+        <li><strong>Auditability as a built-in feature, not an add-on.</strong> Being able to show what data trained a model, who accessed what, and when, is increasingly a compliance requirement in its own right — not just a nice-to-have for internal governance.</li>
+      </ul>
+      <h3>Why this matters more for AI than for traditional IT</h3>
+      <p>AI infrastructure raises the stakes on all of this because the assets involved — training data, model weights, inference pipelines — are often both highly sensitive and highly valuable, and because AI systems frequently sit closer to decision-making than traditional software ever did. Government and regulated-industry buyers evaluating an AI infrastructure vendor should expect to ask, in detail, how security is built into the architecture — not just whether a security review happened at the end.</p>
+    </article>
+
+    <div class="cta-band">
+      <h2>Thinking through your own AI infrastructure strategy?</h2>
+      <p>We're happy to talk through where your organization actually stands.</p>
+      <a class="btn-primary" href="contact.html">Get in Touch</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-legal">Boxxy Corporation is a Maryland close corporation — Department ID D25895335. &copy; 2026.</div>
+  </div>
+</footer>
+
+</body>
+</html>
