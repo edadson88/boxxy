@@ -1,0 +1,9 @@
+{
+  "name": "boxxy-api",
+  "version": "1.0.0",
+  "private": true,
+  "main": "sendEmail/index.js",
+  "dependencies": {
+    "@azure/communication-email": "^1.0.0"
+  }
+}
